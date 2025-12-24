@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Request Loan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bod">
+
+<div class="loan-wrapper">
+ <h2 style="margin-left: 100px;">Money View</h2>
+  <!-- STEPS -->
+  <div class="loan-steps">
+    <span class="step-indicator active">1</span>
+    <span class="step-indicator">2</span>
+    <span class="step-indicator">3</span>
+  </div>
+
+  <!-- STEP 1 : LOAN DETAILS -->
+  <div class="step active">
+    <h2>Loan Details</h2>
+    <input id="amount" placeholder="Loan Amount">
+    <select id="type">
+      <option value="">Select Type</option>
+      <option>Student</option>
+      <option>Working</option>
+    </select>
+    <input id="reason" placeholder="Reason for Loan">
+     <select id="type">
+      <option value="">Select Type</option>
+      <option>10 Days</option>
+      <option>20 Days</option>
+      <option>1 Month</option>
+    </select>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- STEP 2 : BANK DETAILS -->
+  <div class="step">
+    <h2>Bank Details</h2>
+    <input id="name" placeholder="Account Holder Name">
+    <input id="account" placeholder="Account Number">
+    <input id="ifsc" placeholder="IFSC Code">
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+<!-- STEP 3 : AGREEMENT -->
+<div class="step">
+  <h2>Loan Agreement</h2>
+
+  <div id="bondText" class="agreement-box">
+    This is your loan agreement. By approving, you agree to all terms and conditions.
+  </div>
+<br>
+  <button clas onclick="downloadBond()">Download Agreement</button><br><br>
+
+<label class="agree-line">
+  <input type="checkbox" id="agree">
+  I agree to the bond agreement
+</label>
+
+
+<br><br>
+
+<button onclick="approveLoan()">Confirm</button>
+
+</div>
+
+  <!-- SUCCESS -->
+  <div id="successCard" class="hide">
+    <h2>🎉 Loan Approved!</h2>
+    <p>Amount will be credited shortly</p>
+    <button class="but" onclick="goHome()">Close</button>
+  </div>
+
+</div>
+
+<script src="loan.js"></script>
+</body>
+</html>

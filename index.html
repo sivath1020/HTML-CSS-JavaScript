@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money View</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="logo">Money View</div>
+
+  <ul class="nav-links">
+    <li onclick="goHome()">Home</li>
+    <li onclick="scrollToSection('about')">About Us</li>
+    <li onclick="scrollToSection('contact')">Contact</li>
+  </ul>
+
+<div class="auth">
+  <button onclick="openLogin()"><i class="fa fa-user"></i> Login</button>
+  <button onclick="openRegister()"><i class="fa fa-user-plus"></i> Register</button>
+</div>
+
+</nav>
+
+<!-- ========== LOGIN MODAL ========== -->
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>Login</h3>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="login(event)">Login</button>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+  <div class="modal-box">
+    <h3>Register</h3>
+    <input placeholder="Name">
+    <input placeholder="Phone">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="register(event)">Register</button>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========== MAIN CONTENT ========== -->
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h1>Instant Personal Loans upto <span>₹50,000</span></h1>
+<br><br>
+    <div class="features">
+      <div class="card">No collateral & 100% digital process</div>
+      <div class="card">Minimum documents & no paperwork</div>
+      <div class="card">Instant cash in your bank account</div>
+      <div class="card">Options for loan extension</div>
+      <div class="card">Rewards for timely repayments</div>
+      <div class="card">Flexible repayment options</div>
+    </div>
+<br><br>
+    <div class="stats">
+      <div>65M+ Downloads</div><br><br>
+      <div>50M+ Customers</div><br><br>
+      <div>⭐ 4.4 Rating</div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="mobile">
+      <h3>Welcome !</h3>
+
+      <div class="credit-box">
+        <p>Total Credit Limit: <b>₹28,000</b></p>
+        <p>Available Credit: <b class="orange">₹18,000</b></p>
+        <br><br>
+        <button class="but" onclick="goToLoan()">Request Loan</button>
+
+
+      </div>
+
+
+
+
+
+<!-- MAIN HOME -->
+
+
+
+
+
+      
+      <div class="due-box">
+        <p>Due Today</p>
+        <h2>₹3,000</h2>
+        <button class="but" onclick="goToPay()">Pay</button>
+      </div>
+
+      <div class="bottom-nav">
+        
+        <span class="active">Loans</span>
+      
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== INFO SECTION ========== -->
+<section class="info-section">
+  <div class="info-card">
+    Processing fee starts from <b>₹37.5 + 18% GST</b><br>
+    <small>T&C apply</small>
+  </div>
+
+  <div class="info-card">
+    Interest rates from <b>2% to 3% per month</b><br>
+    Max Annual Interest Rate: <b>36%</b><br>
+    Max APR: <b>57.4%</b>
+  </div>
+
+  <div class="info-card">
+    Flexible repayment options;<br>
+    Repay in <b>Easy Monthly Installments</b> upto 12 months.
+  </div>
+</section>
+
+<p class="example-text">
+  For example - EMI loan figures shown here are illustrative and may vary
+  based on credit evaluation.
+</p>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div>
+      <h3>mPokket</h3>
+      <p>Fast Approval, Instant Loan</p>
+    </div>
+
+    <div>
+      <h4>POLICIES</h4>
+      <p>Interest Rate Policy</p>
+      <p>Terms & Conditions</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <div>
+      <h4>SUPPORT</h4>
+      <p>Fair Practice Code</p>
+      <p>Grievance Redressal</p>
+    </div>
+
+    <div>
+      <h4>CONNECT</h4>
+      <div class="social">
+        <span>X</span>
+        <span>F</span>
+        <span>▶</span>
+        <span>📷</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2025 mPokket Financial Services Pvt Ltd
+  </div>
+</footer>
+
+
+<script>
+  function goToPay(){
+  window.location.href = "Pay.html"; // open new page
+}
+function goToLoan(){
+  window.location.href = "loan.html";
+}
+
+
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function openRegister() {
+  document.getElementById("registerModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("loginModal").style.display = "none";
+  document.getElementById("registerModal").style.display = "none";
+}
+
+// Close modal when clicking outside modal box
+window.onclick = function (event) {
+  const loginModal = document.getElementById("loginModal");
+  const registerModal = document.getElementById("registerModal");
+
+  if (event.target === loginModal) loginModal.style.display = "none";
+  if (event.target === registerModal) registerModal.style.display = "none";
+};
+
+// ===== LOGIN =====
+function login(event) {
+  event.preventDefault(); // prevent page reload
+  const email = document.querySelector("#loginModal input[type='email']").value;
+  const password = document.querySelector("#loginModal input[type='password']").value;
+
+  if (!email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  alert("Login Successful (Demo)\nEmail: " + email);
+  closeModal();
+}
+
+// ===== REGISTER =====
+function register(event) {
+  event.preventDefault(); // prevent page reload
+  const inputs = document.querySelectorAll("#registerModal input");
+  const [name, phone, email, password] = Array.from(inputs).map(i => i.value);
+
+  if (!name || !phone || !email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  alert("Registration Successful (Demo)\nName: " + name);
+  closeModal();
+}
+
+</script>
+
+</body>
+</html>
